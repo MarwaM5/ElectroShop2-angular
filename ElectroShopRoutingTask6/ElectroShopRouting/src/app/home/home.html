@@ -1,0 +1,64 @@
+
+<div class="home-container">
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Welcome to ElectroShop</h1>
+
+      <h2>Your favorite electronics, all in one place!</h2>
+
+      <p>
+        Discover the latest electronics, explore our products,
+        and find everything you need at great prices.
+      </p>
+
+      <div class="buttons">
+        <a routerLink="/products" class="btn">Shop Now</a>
+        <a routerLink="/categories" class="btn secondary">Explore Categories</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ElectroShop Overview -->
+  <section class="overview">
+    <h2>ELECTROSHOP OVERVIEW</h2>
+
+    <p>
+      {{ totalProducts }} Total Products
+      |
+      {{ availableProducts }} Available Products
+    </p>
+  </section>
+
+  <section class="offers">
+    <h2>Special Offers</h2>
+
+    <p>
+      Don't miss our special discounts on selected products!
+      Shop now and enjoy amazing deals.
+    </p>
+
+    <a routerLink="/products" class="offer-button">View Products</a>
+  </section>
+
+  <section class="featured-products">
+
+    <h2>Featured Products</h2>
+
+    @for (product of featuredProducts; track product.id) {
+      <div class="product-card">
+
+        <h3>{{ product.name }}</h3>
+
+        <p>Price: ${{ product.price }}</p>
+
+        <a [routerLink]="['/products', product.id]">
+          View Details
+        </a>
+
+      </div>
+    }
+
+  </section>
+
+</div>
