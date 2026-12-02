@@ -1,8 +1,9 @@
+
 .home-container {
   padding: 20px;
 }
 
-
+/* Hero Section */
 .hero {
   display: flex;
   justify-content: space-between;
@@ -64,6 +65,31 @@
   color: #0f766e;
 }
 
+/* Overview Section */
+.overview {
+  margin-top: 30px;
+  padding: 30px;
+  background-color: #f0fdfa;
+  border: 1px solid #ccfbf1;
+  border-radius: 15px;
+  text-align: center;
+}
+
+.overview h2 {
+  color: #0f766e;
+  font-size: 24px;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+
+.overview p {
+  color: #444;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Special Offers */
 .offers {
   margin-top: 30px;
   background-color: #0f766e;
@@ -96,4 +122,82 @@
 
 .offer-button:hover {
   background-color: #ccfbf1;
+}
+
+/* Featured Products */
+.featured-products {
+  margin-top: 35px;
+  padding: 30px;
+  background-color: #f8fafc;
+  border-radius: 15px;
+}
+
+.featured-products h2 {
+  color: #0f766e;
+  font-size: 26px;
+  margin-bottom: 25px;
+  text-align: center;
+}
+
+.featured-products .product-card {
+  display: inline-block;
+  vertical-align: top;
+  width: 29%;
+  margin: 1%;
+  padding: 20px;
+  background-color: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-sizing: border-box;
+  transition: 0.3s;
+}
+
+.featured-products .product-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+.featured-products .product-card h3 {
+  color: #0f766e;
+  font-size: 20px;
+}
+
+.featured-products .product-card p {
+  color: #555;
+  font-size: 16px;
+}
+
+.featured-products .product-card a {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 9px 16px;
+  background-color: #0f766e;
+  color: white;
+  text-decoration: none;
+  border-radius: 7px;
+  transition: 0.3s;
+}
+
+.featured-products .product-card a:hover {
+  background-color: #115e59;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .hero {
+    padding: 30px;
+  }
+
+  .buttons {
+    flex-wrap: wrap;
+  }
+
+  .featured-products .product-card {
+    width: 100%;
+    margin: 10px 0;
+  }
+
+  .overview p {
+    font-size: 17px;
+  }
 }
