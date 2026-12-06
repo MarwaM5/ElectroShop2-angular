@@ -1,0 +1,130 @@
+
+.special-offers-page {
+  padding: 35px;
+}
+
+.offers-header {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.offers-header h2 {
+  color: #0f766e;
+  font-size: 30px;
+}
+
+.offers-header p {
+  color: #666;
+  font-size: 16px;
+}
+
+/* Offers Container */
+.offers-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+/* Offer Card */
+.offer-card {
+  width: 300px;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.offer-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Product Image */
+.offer-image {
+  position: relative;
+}
+
+.offer-image img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+/* Discount Badge */
+.discount-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: #dc2626;
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+/* Offer Information */
+.offer-info {
+  padding: 18px;
+}
+
+.offer-info h3 {
+  color: #0f766e;
+}
+
+.description {
+  color: #666;
+  line-height: 1.5;
+}
+
+.original-price {
+  color: #777;
+  text-decoration: line-through;
+}
+
+.discount {
+  color: #dc2626;
+  font-weight: bold;
+}
+
+.final-price {
+  color: #0f766e;
+  font-size: 18px;
+  margin: 15px 0;
+}
+
+/* Details Button */
+.details-button {
+  display: inline-block;
+  background-color: #0f766e;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 7px;
+  text-decoration: none;
+}
+
+.details-button:hover {
+  background-color: #115e59;
+}
+
+/* No Offers */
+.no-offers {
+  text-align: center;
+  padding: 60px 20px;
+  background-color: #f8fafc;
+  border-radius: 12px;
+  color: #666;
+}
+
+.no-offers h3 {
+  color: #0f766e;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .offer-card {
+    width: 100%;
+    max-width: 350px;
+  }
+}

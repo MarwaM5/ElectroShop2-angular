@@ -1,0 +1,123 @@
+
+<div class="categories-page">
+
+  <h2>Explore Categories</h2>
+
+  <p class="subtitle">
+    Choose a category to explore our products
+  </p>
+
+  <div class="categories-container">
+
+    @for (category of categories; track category) {
+
+      <div
+        class="category-card"
+        [ngClass]="{
+          'selected-category': selectedCategory === category
+        }"
+        (click)="selectCategory(category)">
+
+        <h3>{{ category | titlecase }}</h3>
+
+        <p>{{ getCategoryCount(category) }} Products</p>
+
+      </div>
+
+    }
+
+  </div>
+
+  @if (selectedCategory) {
+
+    <section class="category-message">
+
+      @switch (selectedCategory) {
+
+        @case ('Laptops') {
+          <p>Explore our latest laptops and computer devices.</p>
+        }
+
+        @case ('Smartphones') {
+          <p>Discover the latest smartphones and mobile devices.</p>
+        }
+
+        @case ('Gaming') {
+          <p>Discover gaming products and accessories.</p>
+        }
+
+        @case ('Accessories') {
+          <p>Find useful accessories for your devices.</p>
+        }
+
+        @case ('Home Appliances') {
+          <p>Explore our home appliances collection.</p>
+        }
+
+        @default {
+          <p>Explore our {{ selectedCategory | titlecase }} products.</p>
+        }
+
+      }
+
+    </section>
+
+    <section class="category-products">
+
+      <h2>{{ selectedCategory | titlecase }} Products</h2>
+
+      @if (selectedProducts.length > 0) {
+
+        <div class="products-container">
+
+          @for (product of selectedProducts; track product.id) {
+
+            <div class="product-card">
+
+              <img [src]="product.image" [alt]="product.name">
+
+              <h3>{{ product.name }}</h3>
+
+              <p>{{ product.description | slice:0:60 }}...</p>
+
+              <p class="price">
+                Price: {{ product.price | currency:'JOD':'symbol':'1.2-2' }}
+              </p>
+
+              @if (product.discount > 0) {
+                <p class="discount">
+                  Discount: {{ product.discount | percent }}
+                </p>
+              }
+
+              @if (product.isAvailable) {
+                <p class="available">Available</p>
+              } @else {
+                <p class="unavailable">Out of Stock</p>
+              }
+
+              <a
+                [routerLink]="['/products', product.id]"
+                class="details-button">
+                View Details
+              </a>
+
+            </div>
+
+          }
+
+        </div>
+
+      } @else {
+
+        <p class="empty-message">
+          No products available in this category.
+        </p>
+
+      }
+
+    </section>
+
+  }
+
+</div>

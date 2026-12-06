@@ -1,0 +1,81 @@
+
+<div class="special-offers-page">
+
+  <div class="offers-header">
+
+    <h2>Special Offers</h2>
+
+    <p>
+      Discover amazing deals and enjoy special discounts
+      on selected products!
+    </p>
+
+  </div>
+
+  @if (offerProducts.length > 0) {
+
+    <div class="offers-container">
+
+      @for (product of (offerProducts | slice:0:6); track product.id) {
+
+        <div class="offer-card">
+
+          <div class="offer-image">
+
+            <img [src]="product.image" [alt]="product.name">
+
+            <span class="discount-badge">
+              {{ product.discount | percent }} OFF
+            </span>
+
+          </div>
+
+          <div class="offer-info">
+
+            <h3>{{ product.name | titlecase }}</h3>
+
+            <p class="description">
+              {{ product.description | slice:0:65 }}...
+            </p>
+
+            <p class="original-price">
+              Original Price:
+              {{ product.price | currency:'JOD':'symbol':'1.2-2' }}
+            </p>
+
+            <p class="discount">
+              Discount: {{ product.discount | percent }}
+            </p>
+
+            <h3 class="final-price">
+              Final Price:
+              {{ getFinalPrice(product) | currency:'JOD':'symbol':'1.2-2' }}
+            </h3>
+
+            <a
+              [routerLink]="['/products', product.id]"
+              class="details-button">
+              View Details
+            </a>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <div class="no-offers">
+
+      <h3>No Special Offers Available</h3>
+
+      <p>There are currently no discounted products.</p>
+
+    </div>
+
+  }
+
+</div>
