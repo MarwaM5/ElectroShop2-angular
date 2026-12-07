@@ -1,0 +1,58 @@
+<div class="details-page">
+
+  <h2>Add New Product</h2>
+
+  <input
+    type="text"
+    placeholder="Product Name"
+    [(ngModel)]="newProduct.name">
+
+  <br><br>
+
+  <textarea
+    placeholder="Description"
+    [(ngModel)]="newProduct.description">
+  </textarea>
+
+  <br><br>
+
+  <input
+    type="number"
+    placeholder="Price"
+    [(ngModel)]="newProduct.price">
+
+  <br><br>
+
+  <input
+    type="text"
+    placeholder="Category"
+    [(ngModel)]="newProduct.category">
+
+  <br><br>
+
+  <input
+    type="text"
+    placeholder="Image URL"
+    [(ngModel)]="newProduct.image">
+
+  <br><br>
+
+  <label>
+    Availability:
+    <input
+      type="checkbox"
+      [(ngModel)]="newProduct.isAvailable">
+  </label>
+
+  <br><br>
+
+  <input
+    type="number"
+    placeholder="Discount"
+    [(ngModel)]="newProduct.discount">
+
+  <br><br>
+
+  <button (click)="addProduct()">Add Product</button>
+
+</div>

@@ -1,0 +1,92 @@
+<div class="home-container">
+
+
+  <section class="hero">
+    <div class="hero-text">
+
+      <h1>{{ 'welcome to electroshop' | titlecase }}</h1>
+
+      <h2>Your favorite electronics, all in one place!</h2>
+
+      <p>
+        Discover the latest electronics, explore our products,
+        and find everything you need at great prices.
+      </p>
+
+      <div class="buttons">
+        <a routerLink="/products" class="btn">Shop Now</a>
+        <a routerLink="/categories" class="btn secondary">
+          Explore Categories
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="overview">
+
+    <h2>ELECTROSHOP OVERVIEW</h2>
+
+    <p>
+      {{ totalProducts }} Total Products
+      |
+      {{ availableProducts }} Available Products
+      |
+      {{ discountedProducts }} Discounted Products
+    </p>
+
+  </section>
+
+  <section class="offers">
+
+    <h2>Special Offers</h2>
+
+    <p>
+      Don't miss our special discounts on selected products!
+      Shop now and enjoy amazing deals.
+    </p>
+
+    <a routerLink="/special-offers" class="offer-button">
+      View Offers
+    </a>
+
+  </section>
+
+  <section class="featured-products">
+
+    <h2>Featured Products</h2>
+
+    <div class="products-container">
+
+      @for (product of featuredProducts | slice:0:4; track product.id) {
+
+        <div class="product-card">
+
+          <img [src]="product.image" [alt]="product.name">
+
+          <h3>{{ product.name }}</h3>
+
+          <p>
+            Price:
+            {{ product.price | currency:'JOD':'symbol':'1.2-2' }}
+          </p>
+
+          @if (product.discount > 0) {
+            <p class="discount">
+              Discount: {{ product.discount | percent }}
+            </p>
+          }
+
+          <a [routerLink]="['/products', product.id]" class="btn">
+            View Details
+          </a>
+
+        </div>
+
+      }
+
+    </div>
+
+  </section>
+
+</div>
