@@ -1,0 +1,35 @@
+
+<div class="confirmation-container">
+
+  @if (order) {
+
+    <h1>Order Placed Successfully!</h1>
+
+    <p>Thank you for your purchase.</p>
+
+    <h3>Order ID: {{ order.id }}</h3>
+
+    <h3>Customer Information</h3>
+
+    <p>Name: {{ order.customerName }}</p>
+    <p>Email: {{ order.email }}</p>
+    <p>Phone: {{ order.phone }}</p>
+    <p>Delivery Address: {{ order.deliveryAddress }}</p>
+
+    <h3>Ordered Products</h3>
+
+    @for (item of parseProducts(order.products); track $index) {
+      <p>
+        {{ item.name }} - Quantity: {{ item.quantity }}
+      </p>
+    }
+
+    <h3>Total Amount: {{ order.totalPrice | currency:'JOD':'symbol':'1.2-2' }}</h3>
+
+  } @else {
+
+    <h2>No order information found.</h2>
+
+  }
+
+</div>

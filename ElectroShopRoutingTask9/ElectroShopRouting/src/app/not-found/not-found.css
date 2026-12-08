@@ -1,0 +1,47 @@
+.not-found-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 65vh;
+}
+
+.not-found-card {
+  text-align: center;
+  background-color: #f0fdfa;
+  padding: 50px;
+  border-radius: 15px;
+  max-width: 500px;
+}
+
+.not-found-card h1 {
+  color: #0f766e;
+  font-size: 80px;
+  margin: 0;
+}
+
+.not-found-card h2 {
+  color: #333;
+  font-size: 28px;
+  margin: 10px 0;
+}
+
+.not-found-card p {
+  color: #666;
+  font-size: 17px;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.home-button {
+  display: inline-block;
+  background-color: #0f766e;
+  color: white;
+  text-decoration: none;
+  padding: 12px 25px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.home-button:hover {
+  background-color: #115e59;
+}

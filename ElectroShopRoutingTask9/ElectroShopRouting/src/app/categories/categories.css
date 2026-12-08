@@ -1,0 +1,169 @@
+
+.categories-page {
+  padding: 30px;
+  text-align: center;
+}
+
+.categories-page > h2 {
+  color: #0f766e;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  color: #666;
+  margin-bottom: 30px;
+}
+
+/* Categories */
+.categories-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.category-card {
+  width: 180px;
+  padding: 20px;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  border-color: #0f766e;
+}
+
+.category-card h3 {
+  color: #0f766e;
+  font-size: 18px;
+}
+
+.category-card p {
+  color: #666;
+  margin-top: 10px;
+}
+
+/* Selected Category */
+.category-card.selected-category {
+  background-color: #e0f2f1;
+  border: 2px solid #0f766e;
+  transform: translateY(-5px);
+}
+
+/* Category Message */
+.category-message {
+  text-align: center;
+  background-color: #e0f2f1;
+  color: #0f766e;
+  padding: 15px;
+  border-radius: 10px;
+  margin: 30px 0;
+  font-weight: bold;
+}
+
+/* Products Section */
+.category-products {
+  margin-top: 35px;
+}
+
+.category-products h2 {
+  color: #0f766e;
+  margin-bottom: 25px;
+}
+
+/* Products Cards */
+.products-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.product-card {
+  width: 250px;
+  padding: 18px;
+  background-color: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  text-align: left;
+}
+
+.product-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.product-card h3 {
+  color: #0f766e;
+  margin-top: 15px;
+}
+
+.product-card p {
+  margin: 12px 0;
+}
+
+.price {
+  font-weight: bold;
+}
+
+.discount {
+  color: #dc2626;
+  font-weight: bold;
+}
+
+.available {
+  color: #15803d;
+  font-weight: bold;
+}
+
+.unavailable {
+  color: #dc2626;
+  font-weight: bold;
+}
+
+/* Details Button */
+.details-button {
+  display: inline-block;
+  background-color: #0f766e;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 7px;
+  text-decoration: none;
+  margin-top: 10px;
+  transition: 0.3s;
+}
+
+.details-button:hover {
+  background-color: #115e59;
+}
+
+/* Empty Message */
+.empty-message {
+  color: #dc2626;
+  padding: 25px;
+  font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+
+  .category-card {
+    width: 140px;
+  }
+
+  .product-card {
+    width: 100%;
+    max-width: 320px;
+  }
+
+}
